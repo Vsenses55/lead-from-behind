@@ -80,7 +80,7 @@ export default function SiteNav() {
           never gets room to actually stick -- it just scrolls away. */}
       {menuOpen && <div className="w-full h-[60px] md:h-[96px] shrink-0" aria-hidden="true" />}
       <nav
-      className={`w-full h-[60px] md:h-[96px] transition-[background-color,transform] duration-300 ${
+      className={`w-full h-[60px] md:h-[96px] transition-[background-color,translate] duration-500 ease-out ${
         menuOpen ? "bg-[#28324b]" : "bg-[#ececec]"
       } ${
         menuOpen ? "fixed top-0 inset-x-0 z-50" : "sticky top-0 z-50"
