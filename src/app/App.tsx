@@ -1,8 +1,45 @@
+import { useEffect } from "react";
+import {
+  createBrowserRouter,
+  Outlet,
+  RouterProvider,
+  useLocation,
+} from "react-router";
 import PrototypePage from "./pages/PrototypePage";
+import HowToPreventPage from "./pages/HowToPreventPage";
 
-// This app is currently just the single Prototype page — the design-system
-// tabs (Components/Colors/Typography/Spacing) and their router are on hold
-// for now. See routes.ts if that navigation comes back later.
+// The public site: homepage plus its subpages. The design-system tabs
+// (Components/Colors/Typography/Spacing) live in routes.ts and are on hold.
+
+/** Starts each page at the top when navigating between pages. */
+function SiteRoot() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return <Outlet />;
+}
+
+const router = createBrowserRouter(
+  [
+    {
+      path: "/",
+      Component: SiteRoot,
+      children: [
+        { index: true, Component: PrototypePage },
+        { path: "how-to-prevent", Component: HowToPreventPage },
+        // Unknown paths fall back to the homepage
+        { path: "*", Component: PrototypePage },
+      ],
+    },
+  ],
+  {
+    // On GitHub Pages the app is served from /lead-from-behind/, so the
+    // router needs that prefix. BASE_URL mirrors vite.config.ts's `base`.
+    basename: import.meta.env.BASE_URL,
+  },
+);
+
 export default function App() {
-  return <PrototypePage />;
+  return <RouterProvider router={router} />;
 }

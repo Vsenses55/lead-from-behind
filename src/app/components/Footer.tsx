@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import svgPaths from "../../imports/svg-yd8j0iacn0";
 
 export default function Footer() {
@@ -104,8 +105,8 @@ export default function Footer() {
             <div className="flex flex-col md:flex-row gap-[40px] md:gap-[48px] lg:gap-[80px] items-start w-full">
               {/* Menu Items */}
               <div className="flex flex-col gap-[24px] text-white text-[16px] leading-[24px]" style={{ fontFamily: 'Avenir, sans-serif', fontWeight: 500 }}>
-                <p className="mb-0">COLON CANCER</p>
-                <p className="mb-0">HOW TO PREVENT</p>
+                <Link to="/" className="mb-0 hover:text-[#fd0] transition-colors">COLON CANCER</Link>
+                <Link to="/how-to-prevent" className="mb-0 hover:text-[#fd0] transition-colors">HOW TO PREVENT</Link>
                 <p className="mb-0">ABOUT</p>
                 <p className="mb-0">ACT</p>
               </div>
