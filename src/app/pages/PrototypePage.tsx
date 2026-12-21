@@ -36,7 +36,7 @@ export default function PrototypePage() {
                 WE'RE ON A MISSION TO MAKE COLON CANCER FAMOUS.
               </h1>
               <button className="bg-[#147bca] h-[50px] md:h-[60px] rounded-[40px] px-6 md:px-[30px] py-3 md:py-[19px] flex gap-2 md:gap-[10px] items-center justify-center cursor-pointer hover:bg-[#fd0] transition-colors group">
-                <span className="text-[18px] md:text-[20px] leading-[24px] md:leading-[32px] text-[#fd0] group-hover:text-black whitespace-nowrap transition-colors" style={{ fontFamily: 'Avenir, sans-serif', fontWeight: 900 }}>
+                <span className="text-[18px] md:text-[20px] leading-[24px] md:leading-[32px] text-white group-hover:text-black whitespace-nowrap transition-colors" style={{ fontFamily: 'Avenir, sans-serif', fontWeight: 900 }}>
                   learn why
                 </span>
                 <div className="h-[14px] md:h-[16px] w-[18px] md:w-[20px]">

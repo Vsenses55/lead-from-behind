@@ -23,7 +23,18 @@ const MENU_ACTIVE = "#ffdd00";
  */
 export default function SiteNav() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
+
+  // Bar is #ECECEC at the very top of the page, switches to the brand
+  // yellow once the user scrolls down, and back to #ECECEC on return to
+  // the top. The mobile menu's own dark background takes priority below.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 4);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   // Close the menu whenever the page changes
   useEffect(() => {
@@ -54,9 +65,9 @@ export default function SiteNav() {
     <div className="w-full h-[60px] md:h-[96px] shrink-0">
     <nav
       className={`w-full h-[60px] md:h-[96px] transition-colors duration-300 ${
-        menuOpen ? "bg-[#28324b]" : "bg-[#ffdd00]"
+        menuOpen ? "bg-[#28324b]" : scrolled ? "bg-[#ffdd00]" : "bg-[#ececec]"
       } ${
-        menuOpen ? "fixed top-0 inset-x-0 z-50" : "relative"
+        menuOpen ? "fixed top-0 inset-x-0 z-50" : "sticky top-0 z-50"
       }`}
     >
       <div className="h-full flex items-center justify-between px-4 md:px-9">
