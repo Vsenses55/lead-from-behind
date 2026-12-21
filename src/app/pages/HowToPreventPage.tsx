@@ -215,7 +215,7 @@ function StepItem({ step, number }: { step: Step; number: number }) {
 interface FactRowProps {
   image: string;
   imageAlt: string;
-  /** Crop the 555px source the way the Figma frame does (536 × 549 box) */
+  /** Fits the 2× (1110px) cutout into the 536 × 549 box like the Figma frame */
   imageStyle: React.CSSProperties;
   title: string;
   subtitle: string;
@@ -396,7 +396,7 @@ export default function HowToPreventPage() {
             imageSide="left"
             image={imgPainless}
             imageAlt="Smiling woman with long hair"
-            imageStyle={{ height: "102.78%", left: "-2.75%", top: "-0.08%", width: "105.31%" }}
+            imageStyle={{ height: "102.24%", left: "-2.36%", top: "0%", width: "104.72%" }}
             title="Polyps are painless bumps"
             subtitle="that can get nastier over time"
             body="You can have glorious poops and still have polyps. There’s no way to know you have one until it’s huge — and maybe too late. Polyps are painless and have no symptoms. They can grow as big as your fingernail and eventually become a tumor if left alone."
@@ -407,7 +407,7 @@ export default function HowToPreventPage() {
             imageSide="right"
             image={imgAlmostAll}
             imageAlt="Smiling man with a beard and glasses"
-            imageStyle={{ height: "102.97%", left: "-2.76%", top: "-0.03%", width: "105.51%" }}
+            imageStyle={{ height: "102.24%", left: "-2.36%", top: "0%", width: "104.72%" }}
             title="Almost all colon cancer"
             subtitle="starts as a polyp"
             body="Polyps grow all the time. All you need to do to avoid colon cancer is stay polyp-free, and getting colonoscopies is the only way to make sure you are."
