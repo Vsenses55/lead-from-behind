@@ -260,8 +260,16 @@ function FactRow({ image, imageAlt, imageStyle, title, subtitle, body, imageSide
 
 export default function HowToPreventPage() {
   return (
-    <div className="w-full min-h-screen overflow-x-hidden bg-[#ECECEC]">
+    <div className="w-full min-h-screen bg-[#ECECEC]">
       <SiteNav />
+
+      {/* overflow-x-hidden is scoped to below the nav only. Putting it on
+          the page root instead breaks the sticky nav above it: that root
+          becomes the nav's "nearest scrolling ancestor" for position:
+          sticky purposes, and since this root never scrolls on its own
+          (the page itself does), the nav just sits static and scrolls
+          away with everything else instead of sticking to the top. */}
+      <div className="overflow-x-hidden">
 
       {/* Hero */}
       <motion.header
@@ -421,6 +429,7 @@ export default function HowToPreventPage() {
       </main>
 
       <Footer />
+      </div>
     </div>
   );
 }
