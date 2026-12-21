@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 import { AnimatePresence, motion } from "motion/react";
 import svgPaths from "../../imports/svg-0fgve89dfr";
@@ -23,15 +23,27 @@ const MENU_ACTIVE = "#ffdd00";
  */
 export default function SiteNav() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  // Hide-on-scroll-down / reveal-on-scroll-up — the same pattern YouTube,
+  // Medium, and Material Design's "enterAlways" top app bar use. The bar
+  // stays sticky, but slides out of view as the user scrolls down and
+  // slides back in as soon as they scroll up, however far down they are.
+  const [hidden, setHidden] = useState(false);
+  const lastScrollY = useRef(0);
   const { pathname } = useLocation();
 
-  // Bar is #ECECEC at the very top of the page, switches to the brand
-  // yellow once the user scrolls down, and back to #ECECEC on return to
-  // the top. The mobile menu's own dark background takes priority below.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 4);
-    onScroll();
+    lastScrollY.current = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (y <= 0) {
+        setHidden(false);
+      } else if (y > lastScrollY.current) {
+        setHidden(true); // scrolling down
+      } else if (y < lastScrollY.current) {
+        setHidden(false); // scrolling up
+      }
+      lastScrollY.current = y;
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -64,10 +76,12 @@ export default function SiteNav() {
     // is pinned to the top of the screen with the menu open
     <div className="w-full h-[60px] md:h-[96px] shrink-0">
     <nav
-      className={`w-full h-[60px] md:h-[96px] transition-colors duration-300 ${
-        menuOpen ? "bg-[#28324b]" : scrolled ? "bg-[#ffdd00]" : "bg-[#ececec]"
+      className={`w-full h-[60px] md:h-[96px] transition-[background-color,transform] duration-300 ${
+        menuOpen ? "bg-[#28324b]" : "bg-[#ececec]"
       } ${
         menuOpen ? "fixed top-0 inset-x-0 z-50" : "sticky top-0 z-50"
+      } ${
+        !menuOpen && hidden ? "-translate-y-full" : "translate-y-0"
       }`}
     >
       <div className="h-full flex items-center justify-between px-4 md:px-9">
