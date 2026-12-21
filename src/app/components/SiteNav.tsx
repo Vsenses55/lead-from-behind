@@ -1,12 +1,57 @@
-import { Link, NavLink } from "react-router";
+import { useEffect, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router";
+import { AnimatePresence, motion } from "motion/react";
 import svgPaths from "../../imports/svg-0fgve89dfr";
+
+/** Site menu, shared by the mobile overlay. Add `to` as pages come online. */
+const menuItems: { label: string; to?: string }[] = [
+  { label: "How to Prevent", to: "/how-to-prevent" },
+  { label: "Act" },
+  { label: "About" },
+];
+
+const ease = [0.22, 1, 0.36, 1] as const;
 
 /**
  * Yellow site navigation bar, shared by the homepage and subpages.
+ * Below md the hamburger opens a full-screen yellow menu overlay.
  */
 export default function SiteNav() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const { pathname } = useLocation();
+
+  // Close the menu whenever the page changes
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
+  // While open: lock page scroll, close on Escape, and close if the
+  // window grows to desktop width (where the overlay doesn't exist)
+  useEffect(() => {
+    if (!menuOpen) return;
+    const { overflow } = document.body.style;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    const desktop = window.matchMedia("(min-width: 768px)");
+    const onResize = () => desktop.matches && setMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    desktop.addEventListener("change", onResize);
+    return () => {
+      document.body.style.overflow = overflow;
+      window.removeEventListener("keydown", onKey);
+      desktop.removeEventListener("change", onResize);
+    };
+  }, [menuOpen]);
+
   return (
-    <nav className="bg-[#ffdd00] w-full h-[60px] md:h-[96px] shrink-0">
+    // Placeholder keeps the bar's height in the page while the bar itself
+    // is pinned to the top of the screen with the menu open
+    <div className="w-full h-[60px] md:h-[96px] shrink-0">
+    <nav
+      className={`bg-[#ffdd00] w-full h-[60px] md:h-[96px] ${
+        menuOpen ? "fixed top-0 inset-x-0 z-50" : "relative"
+      }`}
+    >
       <div className="h-full flex items-center justify-between px-4 md:px-9">
         {/* Logo - Always visible */}
         <Link to="/" aria-label="Lead From Behind home" className="block h-[30px] md:h-[40px] w-[112px] md:w-[150px] shrink-0">
@@ -38,11 +83,33 @@ export default function SiteNav() {
           </svg>
         </Link>
 
-        {/* Hamburger Menu - Mobile Only */}
-        <button className="md:hidden flex flex-col gap-[5px] w-[24px] h-[18px] justify-center items-center">
-          <div className="w-full h-[2px] bg-black"></div>
-          <div className="w-full h-[2px] bg-black"></div>
-          <div className="w-full h-[2px] bg-black"></div>
+        {/* Hamburger / close button - Mobile Only. The three 2px lines
+            fold into an X, so the close icon keeps the same weight. */}
+        <button
+          type="button"
+          onClick={() => setMenuOpen((open) => !open)}
+          aria-expanded={menuOpen}
+          aria-controls="site-menu"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          className="md:hidden relative w-[44px] h-[44px] -m-[10px] flex items-center justify-center"
+        >
+          <span className="relative block w-[24px] h-[18px]">
+            <motion.span
+              className="absolute left-0 top-0 w-full h-[2px] bg-black origin-center"
+              animate={menuOpen ? { y: 8, rotate: 45 } : { y: 0, rotate: 0 }}
+              transition={{ duration: 0.3, ease }}
+            />
+            <motion.span
+              className="absolute left-0 top-[8px] w-full h-[2px] bg-black"
+              animate={{ opacity: menuOpen ? 0 : 1 }}
+              transition={{ duration: 0.15 }}
+            />
+            <motion.span
+              className="absolute left-0 top-[16px] w-full h-[2px] bg-black origin-center"
+              animate={menuOpen ? { y: -8, rotate: -45 } : { y: 0, rotate: 0 }}
+              transition={{ duration: 0.3, ease }}
+            />
+          </span>
         </button>
 
         {/* Navigation Items - Desktop Only */}
@@ -92,5 +159,57 @@ export default function SiteNav() {
         </div>
       </div>
     </nav>
+
+    {/* Mobile menu overlay — continues the yellow bar down the full screen */}
+    <AnimatePresence>
+      {menuOpen && (
+        <motion.div
+          id="site-menu"
+          className="md:hidden fixed inset-0 z-40 bg-[#ffdd00] pt-[60px] overflow-y-auto"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.25, ease }}
+        >
+          <ul className="flex flex-col items-start gap-[32px] px-4 pt-[48px] pb-[64px]">
+            {menuItems.map((item, i) => {
+              const itemClass =
+                "inline-block text-[25px] leading-[48px] text-[#28324b] uppercase border-b-2";
+              return (
+                <motion.li
+                  key={item.label}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4, delay: 0.08 + i * 0.06, ease }}
+                >
+                  {item.to ? (
+                    <NavLink
+                      to={item.to}
+                      onClick={() => setMenuOpen(false)}
+                      className={({ isActive }) =>
+                        `${itemClass} ${isActive ? "border-[#28324b]" : "border-transparent"}`
+                      }
+                      style={{ fontFamily: "Avenir, sans-serif", fontWeight: 400 }}
+                    >
+                      {item.label}
+                    </NavLink>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setMenuOpen(false)}
+                      className={`${itemClass} border-transparent`}
+                      style={{ fontFamily: "Avenir, sans-serif", fontWeight: 400 }}
+                    >
+                      {item.label}
+                    </button>
+                  )}
+                </motion.li>
+              );
+            })}
+          </ul>
+        </motion.div>
+      )}
+    </AnimatePresence>
+    </div>
   );
 }
