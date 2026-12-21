@@ -72,10 +72,14 @@ export default function SiteNav() {
   }, [menuOpen]);
 
   return (
-    // Placeholder keeps the bar's height in the page while the bar itself
-    // is pinned to the top of the screen with the menu open
-    <div className="w-full h-[60px] md:h-[96px] shrink-0">
-    <nav
+    <>
+      {/* Placeholder keeps the bar's height in the page only while the bar
+          itself is pinned to the top of the screen with the menu open.
+          It must NOT render in the normal (sticky) state, or its fixed
+          height becomes the sticky nav's containing block and the nav
+          never gets room to actually stick -- it just scrolls away. */}
+      {menuOpen && <div className="w-full h-[60px] md:h-[96px] shrink-0" aria-hidden="true" />}
+      <nav
       className={`w-full h-[60px] md:h-[96px] transition-[background-color,transform] duration-300 ${
         menuOpen ? "bg-[#28324b]" : "bg-[#ececec]"
       } ${
@@ -190,10 +194,10 @@ export default function SiteNav() {
           </div>
         </div>
       </div>
-    </nav>
+      </nav>
 
-    {/* Mobile menu overlay — continues the yellow bar down the full screen */}
-    <AnimatePresence>
+      {/* Mobile menu overlay — continues the yellow bar down the full screen */}
+      <AnimatePresence>
       {menuOpen && (
         <motion.div
           id="site-menu"
@@ -243,7 +247,7 @@ export default function SiteNav() {
           </ul>
         </motion.div>
       )}
-    </AnimatePresence>
-    </div>
+      </AnimatePresence>
+    </>
   );
 }
