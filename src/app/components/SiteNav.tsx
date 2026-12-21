@@ -12,6 +12,11 @@ const menuItems: { label: string; to?: string }[] = [
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
+/** Menu overlay colors. The bar switches to MENU_BG while the menu is open. */
+const MENU_BG = "#28324b";
+const MENU_TEXT = "#ffffff";
+const MENU_ACTIVE = "#ffdd00";
+
 /**
  * Yellow site navigation bar, shared by the homepage and subpages.
  * Below md the hamburger opens a full-screen yellow menu overlay.
@@ -48,7 +53,9 @@ export default function SiteNav() {
     // is pinned to the top of the screen with the menu open
     <div className="w-full h-[60px] md:h-[96px] shrink-0">
     <nav
-      className={`bg-[#ffdd00] w-full h-[60px] md:h-[96px] ${
+      className={`w-full h-[60px] md:h-[96px] transition-colors duration-300 ${
+        menuOpen ? "bg-[#28324b]" : "bg-[#ffdd00]"
+      } ${
         menuOpen ? "fixed top-0 inset-x-0 z-50" : "relative"
       }`}
     >
@@ -57,23 +64,23 @@ export default function SiteNav() {
         <Link to="/" aria-label="Lead From Behind home" className="block h-[30px] md:h-[40px] w-[112px] md:w-[150px] shrink-0">
           <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 150 40">
             <g clipPath="url(#clip0_1_1702)">
-              <path d={svgPaths.p12daa380} fill="black" />
-              <path d={svgPaths.p3b54a100} fill="black" />
-              <path d={svgPaths.p3283e546} fill="black" />
-              <path d={svgPaths.p2f01fe00} fill="black" />
-              <path d={svgPaths.p23b58800} fill="black" />
-              <path d={svgPaths.p397e1a00} fill="black" />
-              <path d={svgPaths.p2569c900} fill="black" />
-              <path d={svgPaths.p1a78b900} fill="black" />
-              <path d={svgPaths.p22fbb080} fill="black" />
-              <path d={svgPaths.p10c12148} fill="black" />
-              <path d={svgPaths.p3f5e2600} fill="black" />
-              <path d={svgPaths.p4567d00} fill="black" />
-              <path d={svgPaths.p3503f300} fill="black" />
-              <path d={svgPaths.p34bd3060} fill="black" />
-              <path d={svgPaths.p10705f00} fill="black" />
-              <path d={svgPaths.p1da84500} fill="black" />
-              <path d={svgPaths.p24f32900} fill="black" />
+              <path d={svgPaths.p12daa380} fill={menuOpen ? MENU_TEXT : "black"} className="transition-[fill] duration-300" />
+              <path d={svgPaths.p3b54a100} fill={menuOpen ? MENU_TEXT : "black"} className="transition-[fill] duration-300" />
+              <path d={svgPaths.p3283e546} fill={menuOpen ? MENU_TEXT : "black"} className="transition-[fill] duration-300" />
+              <path d={svgPaths.p2f01fe00} fill={menuOpen ? MENU_TEXT : "black"} className="transition-[fill] duration-300" />
+              <path d={svgPaths.p23b58800} fill={menuOpen ? MENU_TEXT : "black"} className="transition-[fill] duration-300" />
+              <path d={svgPaths.p397e1a00} fill={menuOpen ? MENU_TEXT : "black"} className="transition-[fill] duration-300" />
+              <path d={svgPaths.p2569c900} fill={menuOpen ? MENU_TEXT : "black"} className="transition-[fill] duration-300" />
+              <path d={svgPaths.p1a78b900} fill={menuOpen ? MENU_TEXT : "black"} className="transition-[fill] duration-300" />
+              <path d={svgPaths.p22fbb080} fill={menuOpen ? MENU_TEXT : "black"} className="transition-[fill] duration-300" />
+              <path d={svgPaths.p10c12148} fill={menuOpen ? MENU_TEXT : "black"} className="transition-[fill] duration-300" />
+              <path d={svgPaths.p3f5e2600} fill={menuOpen ? MENU_TEXT : "black"} className="transition-[fill] duration-300" />
+              <path d={svgPaths.p4567d00} fill={menuOpen ? MENU_TEXT : "black"} className="transition-[fill] duration-300" />
+              <path d={svgPaths.p3503f300} fill={menuOpen ? MENU_TEXT : "black"} className="transition-[fill] duration-300" />
+              <path d={svgPaths.p34bd3060} fill={menuOpen ? MENU_TEXT : "black"} className="transition-[fill] duration-300" />
+              <path d={svgPaths.p10705f00} fill={menuOpen ? MENU_TEXT : "black"} className="transition-[fill] duration-300" />
+              <path d={svgPaths.p1da84500} fill={menuOpen ? MENU_TEXT : "black"} className="transition-[fill] duration-300" />
+              <path d={svgPaths.p24f32900} fill={menuOpen ? MENU_TEXT : "black"} className="transition-[fill] duration-300" />
             </g>
             <defs>
               <clipPath id="clip0_1_1702">
@@ -95,17 +102,17 @@ export default function SiteNav() {
         >
           <span className="relative block w-[24px] h-[18px]">
             <motion.span
-              className="absolute left-0 top-0 w-full h-[2px] bg-black origin-center"
+              className={`absolute left-0 top-0 w-full h-[2px] transition-colors duration-300 ${menuOpen ? "bg-white" : "bg-black"} origin-center`}
               animate={menuOpen ? { y: 8, rotate: 45 } : { y: 0, rotate: 0 }}
               transition={{ duration: 0.3, ease }}
             />
             <motion.span
-              className="absolute left-0 top-[8px] w-full h-[2px] bg-black"
+              className={`absolute left-0 top-[8px] w-full h-[2px] transition-colors duration-300 ${menuOpen ? "bg-white" : "bg-black"}`}
               animate={{ opacity: menuOpen ? 0 : 1 }}
               transition={{ duration: 0.15 }}
             />
             <motion.span
-              className="absolute left-0 top-[16px] w-full h-[2px] bg-black origin-center"
+              className={`absolute left-0 top-[16px] w-full h-[2px] transition-colors duration-300 ${menuOpen ? "bg-white" : "bg-black"} origin-center`}
               animate={menuOpen ? { y: -8, rotate: -45 } : { y: 0, rotate: 0 }}
               transition={{ duration: 0.3, ease }}
             />
@@ -165,16 +172,16 @@ export default function SiteNav() {
       {menuOpen && (
         <motion.div
           id="site-menu"
-          className="md:hidden fixed inset-0 z-40 bg-[#ffdd00] pt-[60px] overflow-y-auto"
+          className="md:hidden fixed inset-0 z-40 bg-[#28324b] pt-[60px] overflow-y-auto flex"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25, ease }}
         >
-          <ul className="flex flex-col items-start gap-[32px] px-4 pt-[48px] pb-[64px]">
+          <ul className="m-auto flex flex-col items-center text-center gap-[40px] px-4 py-[48px]">
             {menuItems.map((item, i) => {
               const itemClass =
-                "inline-block text-[25px] leading-[48px] text-[#28324b] uppercase border-b-2";
+                "inline-block text-[25px] leading-[48px] uppercase transition-colors hover:!text-[#ffdd00]";
               return (
                 <motion.li
                   key={item.label}
@@ -186,10 +193,12 @@ export default function SiteNav() {
                     <NavLink
                       to={item.to}
                       onClick={() => setMenuOpen(false)}
-                      className={({ isActive }) =>
-                        `${itemClass} ${isActive ? "border-[#28324b]" : "border-transparent"}`
-                      }
-                      style={{ fontFamily: "Avenir, sans-serif", fontWeight: 400 }}
+                      className={itemClass}
+                      style={({ isActive }) => ({
+                        fontFamily: "Avenir, sans-serif",
+                        fontWeight: 400,
+                        color: isActive ? MENU_ACTIVE : MENU_TEXT,
+                      })}
                     >
                       {item.label}
                     </NavLink>
@@ -197,8 +206,8 @@ export default function SiteNav() {
                     <button
                       type="button"
                       onClick={() => setMenuOpen(false)}
-                      className={`${itemClass} border-transparent`}
-                      style={{ fontFamily: "Avenir, sans-serif", fontWeight: 400 }}
+                      className={itemClass}
+                      style={{ fontFamily: "Avenir, sans-serif", fontWeight: 400, color: MENU_TEXT }}
                     >
                       {item.label}
                     </button>
