@@ -154,7 +154,7 @@ export default function SiteNav() {
             <NavLink
               to="/how-to-prevent"
               className={({ isActive }) =>
-                `text-[16px] leading-[32px] text-[#28324b] uppercase tracking-[0.3px] whitespace-nowrap border-b-2 transition-colors ${isActive ? "border-[#28324b]" : "border-transparent hover:border-[#28324b]"}`
+                `text-[16px] leading-[32px] text-[#28324b] uppercase tracking-[0.3px] whitespace-nowrap border-b-2 transition-colors ${isActive ? "border-[#0072ca]" : "border-transparent hover:border-[#28324b]"}`
               }
               style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 700 }}
             >
