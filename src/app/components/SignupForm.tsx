@@ -56,8 +56,8 @@ export default function SignupForm() {
           </div>
 
           {/* Opt-in Checkbox */}
-          <div className="flex gap-[8px] items-start w-full max-w-[916px]">
-            <div className="relative shrink-0 size-[20px] mt-[2px]">
+          <div className="flex gap-[8px] items-center w-full max-w-[916px]">
+            <div className="relative shrink-0 size-[20px]">
               <div className="size-full rounded-[5px] border border-[#28324b] bg-[#0072ca] flex items-center justify-center">
                 <svg className="size-[10px]" fill="none" viewBox="0 0 10 8">
                   <path d={svgPaths.p1a043300} fill="#FFDD00" />
