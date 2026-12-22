@@ -4,13 +4,13 @@ import SiteNav from "../components/SiteNav";
 import InstagramPosts from "../components/InstagramPosts";
 import Footer from "../components/Footer";
 import Reveal from "../components/Reveal";
+import CancerIcon from "../components/CancerIcon";
 
 import imgHero from "../../assets/how-to-prevent/hero-why.png";
 import imgRelax from "../../assets/how-to-prevent/section-relax.png";
 import imgPainless from "../../assets/how-to-prevent/section-painless.png";
 import imgAlmostAll from "../../assets/how-to-prevent/section-almost-all.png";
 import iconArrowDown from "../../assets/how-to-prevent/icon-arrow-down.svg";
-import iconCancer from "../../assets/how-to-prevent/icon-cancer.svg";
 import iconLiquids from "../../assets/how-to-prevent/icon-liquids.svg";
 import iconStethoscope from "../../assets/how-to-prevent/icon-stethoscope.svg";
 import illoColonoscopiesRule from "../../assets/how-to-prevent/illustration-colonoscopies-rule.svg";
@@ -305,13 +305,7 @@ export default function HowToPreventPage() {
         {/* Messaging header card */}
         <Reveal className="w-full flex justify-center px-4 md:px-6">
           <div className="w-full max-w-[1440px] bg-[#28324b] rounded-[20px] md:rounded-[25px] flex flex-col items-center gap-[24px] md:gap-[36px] p-[40px] md:p-[60px] lg:px-[80px] lg:py-[70px]">
-            <img
-              src={iconCancer}
-              alt=""
-              width={148}
-              height={160}
-              className="w-[96px] md:w-[148px] h-auto"
-            />
+            <CancerIcon className="w-[96px] md:w-[148px] h-auto" />
             <p
               className="max-w-[1020px] text-center text-white text-[20px] md:text-[25px] lg:text-[31px] leading-[30px] md:leading-[38px] lg:leading-[48px]"
               style={bodyFont}
