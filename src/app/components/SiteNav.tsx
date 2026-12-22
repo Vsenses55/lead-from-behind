@@ -148,13 +148,17 @@ export default function SiteNav() {
           </span>
         </button>
 
-        {/* Navigation Items - Desktop Only */}
+        {/* Navigation Items - Desktop Only. The underline draws in from the
+            left on hover (and stays full width while active), echoing the
+            hover-underline reference Orlando shared. */}
         <div className="hidden md:flex items-center gap-[27.3px] h-[30px]">
           <div className="flex items-center justify-center h-full">
             <NavLink
               to="/how-to-prevent"
               className={({ isActive }) =>
-                `text-[16px] leading-[32px] text-[#28324b] uppercase tracking-[0.3px] whitespace-nowrap border-b-2 transition-colors ${isActive ? "border-[#0072ca]" : "border-transparent hover:border-[#28324b]"}`
+                `relative text-[16px] leading-[32px] text-[#28324b] uppercase tracking-[0.3px] whitespace-nowrap after:content-[''] after:absolute after:left-0 after:-bottom-[2px] after:h-[2px] after:bg-[#0072ca] after:transition-[width] after:duration-300 after:ease-out ${
+                  isActive ? "after:w-full" : "after:w-0 hover:after:w-full"
+                }`
               }
               style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 700 }}
             >
@@ -162,12 +166,18 @@ export default function SiteNav() {
             </NavLink>
           </div>
           <div className="flex items-center justify-center h-full">
-            <p className="text-[16px] leading-[32px] text-[#28324b] uppercase tracking-[0.3px] whitespace-nowrap" style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 700 }}>
+            <p
+              className="relative text-[16px] leading-[32px] text-[#28324b] uppercase tracking-[0.3px] whitespace-nowrap after:content-[''] after:absolute after:left-0 after:-bottom-[2px] after:h-[2px] after:bg-[#0072ca] after:w-0 after:transition-[width] after:duration-300 after:ease-out hover:after:w-full"
+              style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 700 }}
+            >
               Act
             </p>
           </div>
           <div className="flex items-center justify-center h-full">
-            <p className="text-[16px] leading-[32px] text-[#28324b] uppercase tracking-[0.3px] whitespace-nowrap" style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 700 }}>
+            <p
+              className="relative text-[16px] leading-[32px] text-[#28324b] uppercase tracking-[0.3px] whitespace-nowrap after:content-[''] after:absolute after:left-0 after:-bottom-[2px] after:h-[2px] after:bg-[#0072ca] after:w-0 after:transition-[width] after:duration-300 after:ease-out hover:after:w-full"
+              style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 700 }}
+            >
               About
             </p>
           </div>
