@@ -11,6 +11,7 @@ import InstagramPosts from "../components/InstagramPosts";
 import Footer from "../components/Footer";
 import Reveal from "../components/Reveal";
 import CancerIcon from "../components/CancerIcon";
+import ColonIllustration from "../components/ColonIllustration";
 
 import imgHero from "../../assets/how-to-prevent/hero-why.png";
 import imgRelax from "../../assets/how-to-prevent/section-relax.png";
@@ -19,7 +20,6 @@ import imgAlmostAll from "../../assets/how-to-prevent/section-almost-all.png";
 import iconArrowDown from "../../assets/how-to-prevent/icon-arrow-down.svg";
 import iconLiquids from "../../assets/how-to-prevent/icon-liquids.svg";
 import iconStethoscope from "../../assets/how-to-prevent/icon-stethoscope.svg";
-import illoColonoscopiesRule from "../../assets/how-to-prevent/illustration-colonoscopies-rule.svg";
 
 /* ------------------------------------------------------------------ */
 /* Shared type styles — same scale the homepage uses                  */
@@ -387,13 +387,7 @@ export default function HowToPreventPage() {
         {/* The colonoscopy demystified */}
         <Reveal direction="left" className="w-full flex justify-center px-4 md:px-6">
           <div className="w-full max-w-[1136px] flex flex-col md:flex-row gap-[32px] md:gap-[48px] lg:gap-[96px] items-center">
-            <img
-              src={illoColonoscopiesRule}
-              alt=""
-              width={400}
-              height={421}
-              className="w-[240px] md:w-[300px] lg:w-[400px] h-auto shrink-0 md:order-2"
-            />
+            <ColonIllustration className="w-[240px] md:w-[300px] lg:w-[400px] h-auto shrink-0 md:order-2" />
             <div className="flex flex-col gap-[24px] md:gap-[40px] md:flex-1 md:order-1">
               <h2 className={`${h1Class} text-center md:text-left`}>The colonoscopy demystified</h2>
               <Body>
