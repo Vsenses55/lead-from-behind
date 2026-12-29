@@ -1,9 +1,11 @@
 import svgPaths from "../../imports/svg-jcmvsgzmvw";
 import FormField from "./FormField";
 
-export default function SignupForm() {
+export default function SignupForm({ id }: { id?: string } = {}) {
   return (
-    <div className="w-full flex justify-center px-4 md:px-6">
+    // `id` lets other parts of a page link down to the form (e.g. "tell us" on Act).
+    // scroll-mt keeps the heading clear of the top edge when it scrolls into view.
+    <div id={id} className="w-full flex justify-center px-4 md:px-6 scroll-mt-[24px] md:scroll-mt-[32px]">
       <div className="w-full max-w-[1440px]">
         <div className="flex flex-col gap-[24px] md:gap-[32px] items-center px-[20px] md:px-[40px] lg:px-[80px] py-[40px] md:py-[60px]">
           {/* Title and Description */}

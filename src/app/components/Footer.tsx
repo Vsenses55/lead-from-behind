@@ -108,7 +108,7 @@ export default function Footer() {
                 <Link to="/" className="mb-0 hover:text-[#fd0] transition-colors">COLON CANCER</Link>
                 <Link to="/how-to-prevent" className="mb-0 hover:text-[#fd0] transition-colors">HOW TO PREVENT</Link>
                 <p className="mb-0">ABOUT</p>
-                <p className="mb-0">ACT</p>
+                <Link to="/act" className="mb-0 hover:text-[#fd0] transition-colors">ACT</Link>
               </div>
 
               {/* Email Section */}

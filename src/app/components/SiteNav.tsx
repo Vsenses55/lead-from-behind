@@ -6,7 +6,7 @@ import svgPaths from "../../imports/svg-0fgve89dfr";
 /** Site menu, shared by the mobile overlay. Add `to` as pages come online. */
 const menuItems: { label: string; to?: string }[] = [
   { label: "How to Prevent", to: "/how-to-prevent" },
-  { label: "Act" },
+  { label: "Act", to: "/act" },
   { label: "About" },
 ];
 
@@ -166,12 +166,17 @@ export default function SiteNav() {
             </NavLink>
           </div>
           <div className="flex items-center justify-center h-full">
-            <p
-              className="relative text-[16px] leading-[32px] text-[#28324b] uppercase tracking-[0.3px] whitespace-nowrap after:content-[''] after:absolute after:left-0 after:-bottom-[2px] after:h-[2px] after:bg-[#0072ca] after:w-0 after:transition-[width] after:duration-300 after:ease-out hover:after:w-full"
+            <NavLink
+              to="/act"
+              className={({ isActive }) =>
+                `relative text-[16px] leading-[32px] text-[#28324b] uppercase tracking-[0.3px] whitespace-nowrap after:content-[''] after:absolute after:left-0 after:-bottom-[2px] after:h-[2px] after:bg-[#0072ca] after:transition-[width] after:duration-300 after:ease-out ${
+                  isActive ? "after:w-full" : "after:w-0 hover:after:w-full"
+                }`
+              }
               style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 700 }}
             >
               Act
-            </p>
+            </NavLink>
           </div>
           <div className="flex items-center justify-center h-full">
             <p
