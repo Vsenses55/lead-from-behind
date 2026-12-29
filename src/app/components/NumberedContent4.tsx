@@ -6,7 +6,7 @@ export default function NumberedContent4() {
       <div className="w-full max-w-[1136px]">
         <div className="flex flex-col md:flex-row gap-[40px] md:gap-[64px] items-center justify-center">
           {/* Image */}
-          <div className="relative w-full md:w-[536px] h-[400px] md:h-[566px] shrink-0">
+          <div className="relative w-full md:flex-1 md:min-w-0 md:max-w-[536px] h-[400px] md:h-[566px]">
             <img 
               alt="Smiling woman in light blue tank top" 
               className="absolute inset-0 w-full h-full object-cover rounded-[20px]" 
@@ -15,7 +15,7 @@ export default function NumberedContent4() {
           </div>
 
           {/* Content */}
-          <div className="flex flex-col gap-[32px] md:gap-[40px] items-center md:items-start w-full md:w-[536px] shrink-0">
+          <div className="flex flex-col gap-[32px] md:gap-[40px] items-center md:items-start w-full md:flex-1 md:min-w-0 md:max-w-[536px]">
             {/* Numbered Circle */}
             <div className="bg-[#fd0] rounded-full size-[80px] md:size-[112px] flex items-center justify-center shrink-0">
               <p className="font-['Montserrat',sans-serif] font-black text-[40px] md:text-[61px] leading-[1] text-[#28324b] text-center uppercase">
