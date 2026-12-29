@@ -92,11 +92,6 @@ export default function PrototypePage() {
           </div>
         </Reveal>
 
-        {/* Signup Form Section */}
-        <Reveal direction="up" delay={0.05}>
-          <SignupForm />
-        </Reveal>
-
         {/* Numbered Content Section — alternating slide direction so the
             list doesn't reveal the same way four times in a row */}
         <Reveal direction="left">
@@ -110,6 +105,11 @@ export default function PrototypePage() {
         </Reveal>
         <Reveal direction="right">
           <NumberedContent4 />
+        </Reveal>
+
+        {/* Signup Form Section */}
+        <Reveal direction="up" delay={0.05}>
+          <SignupForm />
         </Reveal>
 
         {/* Instagram Posts Section */}
