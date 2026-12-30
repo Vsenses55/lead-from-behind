@@ -261,12 +261,11 @@ export default function ActPage() {
               aspect="525 / 526"
               imageStyle={{ height: "105.51%", left: "-2.86%", top: "-2.9%", width: "105.71%" }}
             >
-              <h2 className={rowTitleClass}>Call the Alliance helpline if you are a patient or caregiver</h2>
+              <h2 className={rowTitleClass}>Call the Alliance helpline</h2>
               <p className={bodyClass} style={bodyFont}>
                 If you or a loved one have already received a colon cancer diagnosis, the
                 Alliance is here to help. Our patient and family support staff can provide
-                resources, and our community of allies has your back. There are many ways
-                to get involved, at your own pace, at the right time for you.
+                resources, and our community of allies has your back.
               </p>
               <div className="flex flex-col gap-[16px] md:gap-[24px] items-center md:items-start">
                 <p
@@ -279,8 +278,6 @@ export default function ActPage() {
                   <li>Financial assistance</li>
                   <li>Help getting a colonoscopy</li>
                   <li>Matching with a buddy</li>
-                  <li>Help figuring out your insurance questions</li>
-                  <li>Questions to ask your doctor</li>
                 </ul>
                 <p className={bodyClass} style={bodyFont}>
                   Helpline:{" "}
