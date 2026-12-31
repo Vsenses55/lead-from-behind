@@ -8,6 +8,7 @@ import {
 import PrototypePage from "./pages/PrototypePage";
 import HowToPreventPage from "./pages/HowToPreventPage";
 import ActPage from "./pages/ActPage";
+import AboutPage from "./pages/AboutPage";
 
 // The public site: homepage plus its subpages. The design-system tabs
 // (Components/Colors/Typography/Spacing) live in routes.ts and are on hold.
@@ -30,6 +31,7 @@ const router = createBrowserRouter(
         { index: true, Component: PrototypePage },
         { path: "how-to-prevent", Component: HowToPreventPage },
         { path: "act", Component: ActPage },
+        { path: "about", Component: AboutPage },
         // Unknown paths fall back to the homepage
         { path: "*", Component: PrototypePage },
       ],

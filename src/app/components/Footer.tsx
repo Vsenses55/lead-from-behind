@@ -107,7 +107,7 @@ export default function Footer() {
               <div className="flex flex-col gap-[24px] text-white text-[16px] leading-[24px]" style={{ fontFamily: 'Avenir, sans-serif', fontWeight: 500 }}>
                 <Link to="/" className="mb-0 hover:text-[#fd0] transition-colors">COLON CANCER</Link>
                 <Link to="/how-to-prevent" className="mb-0 hover:text-[#fd0] transition-colors">HOW TO PREVENT</Link>
-                <p className="mb-0">ABOUT</p>
+                <Link to="/about" className="mb-0 hover:text-[#fd0] transition-colors">ABOUT</Link>
                 <Link to="/act" className="mb-0 hover:text-[#fd0] transition-colors">ACT</Link>
               </div>
 
