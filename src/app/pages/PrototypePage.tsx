@@ -17,6 +17,13 @@ export default function PrototypePage() {
     <div className="w-screen relative left-[50%] right-[50%] -mx-[50vw] bg-[#ECECEC]">
       <SiteNav />
 
+      {/* Reveal animations (direction="left"/"right") translate sections
+          off their resting position before they scroll into view, which
+          can briefly extend past the right edge of the viewport and cause
+          horizontal scroll. Clip that here, scoped below the nav so it
+          never becomes the nav's containing/scrolling ancestor. */}
+      <div className="overflow-x-hidden">
+
       {/* Hero Section with Background Image */}
       <div className="relative w-full h-[600px] md:h-[700px] lg:h-[900px] xl:h-[1000px]">
         <img 
@@ -120,6 +127,7 @@ export default function PrototypePage() {
 
       {/* Footer Section */}
       <Footer />
+      </div>
     </div>
   );
 }
